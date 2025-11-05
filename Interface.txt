@@ -1,0 +1,65 @@
+++++++++++++++++++++
+	Tile
+++++++++++++++++++++
+
+Types : Tile,street,road_t
+
+CreateTile : creating a tile (args = street[])
+
+getStreetCoord : getting street coords (args = street)
+
+getTileCoord : getting tile coords (args = Tile) 
+
+flipTile : flipping a tile (arg = Tile)
+
+AddTile : Adding a tile to the board (arg = Tile ,coords)
+
+
+++++++++++++++++++++++++++++++++++
+      Deck
+++++++++++++++++++++++++++++++++++
+
+type deck{
+	deck : T.tile[]; // tile array
+	size : number; // array size ;number of tiles
+};
+
+deck_empty: create an empty deck (args=)  //local use
+
+
+create_deck :it takes a tile array and an integer size and return a deck structure // used to avoid edge effect =>local use
+
+add_deck:add a tile to the deck (args=(deck,tile))
+
+generate_deck:it takes basically a integer n to identify the deck size + deck to avoid edge effect //useful:can be used outside
+
+pick_tile: returns the tile that exists on the top of the deck //useful
+
++++++++++++++++++++++++++++++++++++++
+    Board
+++++++++++++++++++++++++++++++++++++
+
+we are looking to represent the board by using "Board" structure:
+
+type Board = {
+    Board : Node[] // nodes array,Node represents a neighborhood
+    Edge : Edge[][] // gives information about each node and its neighbors (is there a road or no ) 
+}
+
+type Node = {
+    street : T.Block
+
+}
+
+type Edge = {
+    source : Node
+    color_source : T.BlockColor
+    road : boolean
+    destination : Node
+    color_destination : T.BlockColor
+
+};
+
+********************************
+some functions that we might need
+**********************************
